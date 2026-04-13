@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3 class="mb-4">🚗 Parking Slots</h3>
+
+<div class="row g-4">
+
+{% for s in slots %}
+<div class="col-6 col-md-3">
+<div class="card p-3 text-center shadow">
+
+<h5 class="mb-2">🅿️ {{ s.number }}</h5>
+
+{% if s.status == 'free' %}
+
+<span class="badge bg-success mb-2">Available</span>
+
+<form method="post" action="/book/{{s.id}}">
+
+<!-- 📅 DATE -->
+<input type="date" name="date" class="form-control mb-2" required>
+
+<!-- ⏰ TIME -->
+<input type="time" name="time" class="form-control mb-2" required>
+
+<!-- ⏳ HOURS -->
+<input type="number" name="hours" placeholder="Hours" class="form-control mb-2" required min="1">
+
+<!-- 📍 LOCATION (hidden) -->
+<input type="hidden" name="lat" id="lat">
+<input type="hidden" name="lng" id="lng">
+
+<!-- 💰 PRICE INFO -->
+<small class="text-light d-block mb-2">
+💰 ₹40 (Night) | ₹60 (Evening) | ₹80 (Day)
+</small>
+
+<button class="btn btn-success w-100">🚗 Book Now</button>
+
+</form>
+
+{% else %}
+
+<span class="badge bg-danger">Booked</span>
+
+{% endif %}
+
+</div>
+</div>
+{% endfor %}
+
+</div>
+
+<!-- 📍 LOCATION SCRIPT -->
+<script>
+navigator.geolocation.getCurrentPosition(function(position){
+    let lat = position.coords.latitude;
+    let lng = position.coords.longitude;
+
+    document.querySelectorAll("#lat").forEach(e => e.value = lat);
+    document.querySelectorAll("#lng").forEach(e => e.value = lng);
+});
+</script>
+
+{% endblock %}

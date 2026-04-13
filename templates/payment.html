@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3 class="mb-4">💳 Payment</h3>
+
+<div class="row justify-content-center">
+
+<div class="col-md-6">
+
+<div class="card p-4 text-center">
+
+<h5 class="mb-3">🚗 Booking Details</h5>
+
+<hr>
+
+<p><b>Slot:</b> P{{ booking.slot_id }}</p>
+<p><b>Start:</b> {{ booking.start_time }}</p>
+<p><b>End:</b> {{ booking.end_time }}</p>
+
+<h4 class="mt-3">💰 Total: ₹{{ booking.price }}</h4>
+
+<hr>
+
+<!-- 🔥 QR PAYMENT -->
+<h6 class="mb-2">Scan & Pay</h6>
+
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=Pay₹{{booking.price}}" 
+     class="img-fluid mb-3"
+     style="border-radius:15px;">
+
+<p class="text-light">Use any UPI app (GPay / PhonePe / Paytm)</p>
+
+<hr>
+
+<!-- 🔥 BUTTON -->
+<a href="/confirm_payment/{{booking.id}}" 
+   class="btn btn-success w-100 p-2">
+   ✅ Confirm Payment
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

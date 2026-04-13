@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>📍 Find My Car</h3>
+
+<div class="card p-3">
+
+<iframe
+width="100%"
+height="400"
+style="border-radius:15px;"
+src="https://maps.google.com/maps?q={{booking.latitude}},{{booking.longitude}}&output=embed">
+</iframe>
+
+</div>
+
+{% endblock %}

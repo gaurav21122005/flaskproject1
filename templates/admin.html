@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Admin Panel</h3>
+<table class="table">
+<tr><th>Slot</th><th>Status</th><th>Action</th></tr>
+{% for s in slots %}
+<tr>
+<td>{{s.number}}</td>
+<td>{{s.status}}</td>
+<td>
+{% if s.status=='booked' %}
+<a href="/free/{{s.id}}" class="btn btn-danger">Free</a>
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
